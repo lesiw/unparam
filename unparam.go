@@ -22,9 +22,16 @@ var Analyzer = &analysis.Analyzer{
 }
 
 func init() {
-	Analyzer.Flags.BoolVar(&flagTests, "tests", flagTests, "load tests too")
-	Analyzer.Flags.BoolVar(&flagExported, "exported", flagExported, "inspect exported functions")
-	Analyzer.Flags.BoolVar(&flagDebug, "debug", flagDebug, "debug prints")
+	Analyzer.Flags.BoolVar(
+		&flagTests, "tests", flagTests, "load tests too",
+	)
+	Analyzer.Flags.BoolVar(
+		&flagExported, "exported", flagExported,
+		"inspect exported functions",
+	)
+	Analyzer.Flags.BoolVar(
+		&flagDebug, "debug", flagDebug, "debug prints",
+	)
 }
 
 func run(pass *analysis.Pass) (any, error) {
@@ -40,7 +47,9 @@ func run(pass *analysis.Pass) (any, error) {
 	}
 
 	// Use the unparam checker directly
-	lines, err := check.UnusedParams(flagTests, flagExported, flagDebug, pkgPath)
+	lines, err := check.UnusedParams(
+		flagTests, flagExported, flagDebug, pkgPath,
+	)
 	if err != nil {
 		return nil, err
 	}
